@@ -246,15 +246,6 @@ body.mopen .menu-b span::after{transform:translateY(-6px) rotate(-45deg)}
 @media(max-width:960px){.tc{flex-basis:calc((100cqw - 22px)/2)}}
 @media(max-width:620px){.tc{flex-basis:85cqw}}
 
-/* blog */
-.bl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
-.bp .im{border-radius:26px;overflow:hidden;aspect-ratio:16/11}
-.bp .im svg{width:100%;height:100%;transition:transform .8s}
-.bp:hover .im svg{transform:scale(1.06)}
-.bp small{display:block;color:var(--lime);margin:18px 0 8px;font-size:14px}
-.bp h3{font-size:20px;line-height:1.45;transition:color .3s}
-.bp:hover h3{color:var(--lime)}
-@media(max-width:860px){.bl{grid-template-columns:1fr}}
 
 /* contact + footer */
 .big{overflow:hidden;padding:20px 0 10px}
@@ -437,15 +428,6 @@ footer .ab p{color:var(--mute);margin-top:18px;max-width:340px}
   </div>
 </section>
 
-<!-- BLOG -->
-<section class="band">
-  <div class="wrap">
-    <div class="head">
-      <div><div class="eye"><svg><use href="#spark"/></svg>المدونة</div><h2 class="split">أحدث <span class="hl">المقالات</span></h2></div>
-    </div>
-    <div class="bl" id="blog"></div>
-  </div>
-</section>
 
 <!-- CONTACT -->
 <section class="band" id="contact">
@@ -574,7 +556,6 @@ const quotes=[
  ['دقة في التفاصيل وتواصل مستمر في كل مرحلة. أنصح بهم لأي مشروع رقمي.','هند الزهراني','مديرة منتج','#3cc8f0'],
  ['حوّلوا تطبيقنا المعقد إلى تجربة بسيطة يحبها المستخدمون.','تركي العنزي','شريك مؤسس','#d3f24a']
 ];
-const posts=[['12 ديسمبر 2026','كيف تختار ألوان هويتك البصرية بثقة؟','brand',3],['28 نوفمبر 2026','خمسة أخطاء شائعة في تصميم تطبيقات الجوال','phones',0],['9 نوفمبر 2026','لماذا أصبح الموشن جرافيك ضرورة لكل علامة؟','motion',4]];
 const logos=['نَسَق','مِدار','أُفُق','سِراج','رُكن','لُجين','بَيدَر'];
 
 /* ---------- render ---------- */
@@ -618,7 +599,6 @@ const portrait=(m,i)=>`<svg viewBox="0 0 300 400" preserveAspectRatio="xMidYMid 
 $('#teamG').innerHTML=team.map((m,i)=>`<div class="tm fu">${portrait(m,i)}<div class="cap"><h3>${m[0]}</h3><p>${m[1]}</p><div class="soc"><a href="https://www.instagram.com/" aria-label="إنستغرام">IG</a><a href="https://x.com/" aria-label="إكس">X</a><a href="https://www.linkedin.com/" aria-label="لينكدإن">in</a></div></div></div>`).join('');
 const st=`<div class="stars">${'<svg><use href="#star"/></svg>'.repeat(5)}</div>`;
 $('#ts').innerHTML='<div class="tt" id="tt">'+[...quotes,...quotes].map(q=>`<div class="tc">${st}<p>${q[0]}</p><div class="who"><i style="background:${q[3]}">${q[1][0]}</i><span><b>${q[1]}</b><small>${q[2]}</small></span></div></div>`).join('');
-$('#blog').innerHTML=posts.map(b=>`<a class="bp fu" href="#home"><div class="im">${scene(P[b[3]],b[2],'0 0 600 412')}</div><small>${b[0]}</small><h3>${b[1]}</h3></a>`).join('');
 const bw=['لنبدأ مشروعك','تواصل معنا','لنبدأ مشروعك','تواصل معنا'].map(t=>`<span>${t}<svg><use href="#spark"/></svg></span>`).join('');
 $('#bigMq').innerHTML=bw+bw;
 
@@ -691,7 +671,7 @@ if(window.gsap&&window.ScrollTrigger&&!RM){
   /* fade-up */
   $$('main .fu:not(.hero .fu), .eye, .lead, .head .btn, .si, .ai, .cinfo>div, .ct form').forEach(el=>gsap.from(el,{y:50,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 92%'}}));
   /* image reveal */
-  $$('.pc .im, .bp .im, .tm').forEach(el=>gsap.from(el,{clipPath:'inset(100% 0% 0% 0% round 26px)',duration:1.4,ease:'power4.inOut',scrollTrigger:{trigger:el,start:'top 90%'}}));
+  $$('.pc .im, .tm').forEach(el=>gsap.from(el,{clipPath:'inset(100% 0% 0% 0% round 26px)',duration:1.4,ease:'power4.inOut',scrollTrigger:{trigger:el,start:'top 90%'}}));
   /* hero parallax */
   gsap.to('#hmA .sl',{yPercent:8,scale:1.08,ease:'none',scrollTrigger:{trigger:'.hm',start:'top 70%',end:'bottom top',scrub:true}});
   gsap.to('#hmB',{y:-50,ease:'none',scrollTrigger:{trigger:'.hm',start:'top bottom',end:'bottom top',scrub:true}});
