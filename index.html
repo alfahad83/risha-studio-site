@@ -73,8 +73,8 @@ nav.main a:hover,nav.main a.on{background:var(--lime);color:var(--dark)}
 .menu-b span,.menu-b span::before,.menu-b span::after{display:block;width:20px;height:2px;background:var(--dark);position:relative;transition:transform .3s}
 .menu-b span::before,.menu-b span::after{content:"";position:absolute}
 .menu-b span::before{top:-6px}.menu-b span::after{top:6px}
-.drawer{position:fixed;inset:0;background:var(--bg);z-index:90;display:flex;flex-direction:column;justify-content:center;padding:100px 28px 40px;gap:8px;clip-path:circle(0 at 40px 40px);transition:clip-path .7s cubic-bezier(.7,0,.2,1)}
-.drawer.open{clip-path:circle(150% at 40px 40px)}
+.drawer{position:fixed;inset:0;background:var(--bg);z-index:90;display:flex;flex-direction:column;justify-content:center;padding:100px 28px 40px;gap:8px;clip-path:circle(0 at 40px 40px);visibility:hidden;transition:clip-path .7s cubic-bezier(.7,0,.2,1),visibility 0s .7s}
+.drawer.open{clip-path:circle(150% at 40px 40px);visibility:visible;transition-delay:0s}
 .drawer a{font-size:34px;font-weight:600;padding:6px 0;border-bottom:1px solid var(--line)}
 .drawer a:hover{color:var(--lime)}
 @media(max-width:960px){nav.main,.top .btn{display:none}.menu-b{display:grid}}
@@ -88,7 +88,7 @@ body.mopen .menu-b span::after{transform:translateY(-6px) rotate(-45deg)}
 .hero h1{font-size:clamp(40px,7vw,92px);font-weight:700;line-height:1.15;position:relative}
 .ln{display:block}
 .ln>span{display:inline-block}
-.pill{display:inline-block;background:var(--lime);color:var(--dark);padding:0 .3em .06em;border-radius:.35em;transform:rotate(-3deg);margin-inline:.08em}
+.pill{display:inline-block;background:var(--lime);color:var(--dark);padding:.02em .3em .3em;border-radius:.35em;transform:rotate(-3deg);margin-inline:.08em}
 .hero-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;margin-top:30px;position:relative}
 .hero-row p{color:var(--mute);max-width:560px;font-size:17px}
 .hm{display:grid;grid-template-columns:1.25fr 1fr;grid-template-rows:240px 240px;gap:20px;margin-top:60px;position:relative}
@@ -253,7 +253,10 @@ body.mopen .menu-b span::after{transform:translateY(-6px) rotate(-45deg)}
 .tm .soc{display:flex;justify-content:center;gap:8px;max-height:0;overflow:hidden;transition:max-height .4s,margin .4s}
 .tm:hover .soc,.tm:focus-within .soc{max-height:40px;margin-top:10px}
 .soc a{width:32px;height:32px;border-radius:50%;background:var(--lime);color:var(--dark);display:grid;place-items:center;font-size:13px;font-weight:700}
-@media(max-width:960px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tm{aspect-ratio:auto}.tm>svg{height:auto;aspect-ratio:1}
+.tm .cap{position:static;background:none;backdrop-filter:none;border-radius:0;padding:16px 8px}}
+@media(max-width:960px),(hover:none){.tm .soc{max-height:none;margin-top:12px;gap:4px;flex-wrap:wrap}.soc a{width:40px;height:40px}}
 
 /* testimonials */
 .ts{overflow:hidden;container-type:inline-size;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
@@ -274,7 +277,7 @@ body.mopen .menu-b span::after{transform:translateY(-6px) rotate(-45deg)}
 .nav2 button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;display:grid;place-items:center;transition:background .3s,color .3s}
 .nav2 button:hover{background:var(--lime);color:var(--dark)}
 .nav2 svg{width:18px}
-.note{color:#777;font-size:13px;margin-top:18px}
+.note{color:var(--mute);font-size:13px;margin-top:18px}
 @media(max-width:960px){.tc{flex-basis:calc((100cqw - 22px)/2)}}
 @media(max-width:620px){.tc{flex-basis:85cqw}}
 
@@ -287,18 +290,29 @@ body.mopen .menu-b span::after{transform:translateY(-6px) rotate(-45deg)}
 .big span:nth-child(even){color:#3a3a3a}
 .ct{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:60px;align-items:start}
 .ct form{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ct label{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--mute)}
+.fld{display:flex;flex-direction:column;gap:8px}
+.ct label{font-size:14px;color:var(--mute)}
+.err{color:#ff9d8f;font-size:14px}
+.err:empty{display:none}
+.ct [aria-invalid=true],.sub [aria-invalid=true]{border-color:#ff9d8f}
+.sub input::placeholder{color:var(--mute);opacity:1}
+.submsg{font-size:14px;margin-top:10px!important}
+.submsg:empty{display:none}
 .ct .full{grid-column:1/-1}
-.ct input,.ct select,.ct textarea{background:var(--panel2);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-size:16px;min-height:52px;color:var(--ink);transition:border-color .3s}
+.ct input,.ct select,.ct textarea{background:var(--panel2);border:1px solid #707070;border-radius:16px;padding:14px 18px;font-size:16px;min-height:52px;color:var(--ink);transition:border-color .3s}
 .ct input:focus,.ct select:focus,.ct textarea:focus{border-color:var(--lime);outline:0}
 .ct textarea{resize:vertical;min-height:130px}
 .ok{grid-column:1/-1;color:var(--lime);min-height:1.6em}
 .cinfo{display:flex;flex-direction:column;gap:14px;margin-top:34px}
-.cinfo div{display:flex;align-items:center;gap:14px;background:var(--panel2);border-radius:20px;padding:16px 20px}
+.cinfo div{position:relative;display:flex;align-items:center;gap:14px;background:var(--panel2);border-radius:20px;padding:16px 20px}
 .cinfo i{width:44px;height:44px;border-radius:12px;background:var(--lime);color:var(--dark);display:grid;place-items:center;flex:none}
 .cinfo i svg{width:20px}
 .cinfo small{display:block;color:var(--mute);font-size:13px}
-.cinfo b{font-weight:500;direction:ltr;unicode-bidi:isolate}
+.cinfo b,.cinfo a{font-weight:500;direction:ltr;unicode-bidi:isolate;transition:color .3s}
+.cinfo a::after{content:"";position:absolute;inset:0;border-radius:20px}
+.cinfo a:hover{color:var(--lime)}
+.cinfo a:focus-visible{outline:0}
+.cinfo a:focus-visible::after{outline:2px solid var(--lime);outline-offset:3px}
 @media(max-width:860px){.ct{grid-template-columns:1fr}}
 @media(max-width:520px){.ct form{grid-template-columns:1fr}}
 footer .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding:70px 0 50px;border-bottom:1px solid var(--line)}
@@ -308,8 +322,9 @@ footer li a{color:var(--mute);transition:color .3s,padding .3s}
 footer li a:hover{color:var(--lime);padding-inline-start:6px}
 footer .ab p{color:var(--mute);margin-top:18px;max-width:340px}
 .sub{display:flex;gap:8px;margin-top:20px;max-width:360px}
-.sub input{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:0 18px;min-height:50px;font-size:16px}
-.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:26px 0;color:#7a7a7a;font-size:14px}
+.sub input{flex:1;background:var(--panel2);border:1px solid #707070;border-radius:999px;padding:0 18px;min-height:50px;font-size:16px}
+.copy{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:26px 0;color:var(--mute);font-size:14px}
+@media(max-width:860px),(hover:none){footer ul{gap:0}footer li a{display:inline-flex;align-items:center;min-width:44px;min-height:44px}.more{min-height:44px;margin-top:8px}.tdots{gap:0}.tdots button{position:relative;margin:10px}.tdots button::before{content:"";position:absolute;inset:-11px}}
 @media(max-width:860px){footer .cols{grid-template-columns:1fr 1fr}footer .ab{grid-column:1/-1}}
 
 .totop{position:fixed;left:24px;bottom:24px;width:54px;height:54px;border-radius:50%;background:var(--panel2);border:0;cursor:pointer;z-index:80;display:grid;place-items:center;opacity:0;transform:translateY(20px);transition:opacity .4s,transform .4s}
@@ -341,7 +356,7 @@ footer .ab p{color:var(--mute);margin-top:18px;max-width:340px}
       <a href="#home" class="on">الرئيسية</a><a href="#services">خدماتنا</a><a href="#work">أعمالنا</a><a href="#process">طريقتنا</a><a href="#team">الفريق</a><a href="#contact">تواصل</a>
     </nav>
     <a href="#contact" class="btn">ابدأ مشروعك<span class="ar"><svg><use href="#arr"/></svg></span></a>
-    <button class="menu-b" id="menuB" aria-label="القائمة" aria-expanded="false"><span></span></button>
+    <button class="menu-b" id="menuB" aria-label="القائمة" aria-controls="drawer" aria-expanded="false"><span></span></button>
   </div>
 </header>
 <div class="drawer" id="drawer">
@@ -488,10 +503,10 @@ footer .ab p{color:var(--mute);margin-top:18px;max-width:340px}
       </div>
     </div>
     <form id="cform" novalidate>
-      <label>الاسم<input id="cname" name="name" required autocomplete="name"></label>
-      <label>البريد الإلكتروني<input id="cemail" name="email" type="email" required autocomplete="email" dir="ltr"></label>
-      <label class="full">الخدمة المطلوبة<select id="cservice" name="service"><option>تصميم واجهات وتجربة المستخدم</option><option>تطوير المواقع</option><option>التصميم ثلاثي الأبعاد</option><option>الموشن جرافيك</option><option>الهوية البصرية</option></select></label>
-      <label class="full">تفاصيل المشروع<textarea id="cmsg" name="msg" required></textarea></label>
+      <div class="fld"><label for="cname">الاسم</label><input id="cname" name="name" required autocomplete="name" aria-describedby="cnameE"><span class="err" id="cnameE"></span></div>
+      <div class="fld"><label for="cemail">البريد الإلكتروني</label><input id="cemail" name="email" type="email" required autocomplete="email" dir="ltr" aria-describedby="cemailE"><span class="err" id="cemailE"></span></div>
+      <div class="fld full"><label for="cservice">الخدمة المطلوبة</label><select id="cservice" name="service"><option>تصميم واجهات وتجربة المستخدم</option><option>تطوير المواقع</option><option>التصميم ثلاثي الأبعاد</option><option>الموشن جرافيك</option><option>الهوية البصرية</option></select></div>
+      <div class="fld full"><label for="cmsg">تفاصيل المشروع</label><textarea id="cmsg" name="msg" required aria-describedby="cmsgE"></textarea><span class="err" id="cmsgE"></span></div>
       <div class="full"><button class="btn" type="submit">أرسل الطلب<span class="ar"><svg><use href="#arr"/></svg></span></button></div>
       <p class="ok" id="ok" role="status"></p>
     </form>
@@ -505,7 +520,8 @@ footer .ab p{color:var(--mute);margin-top:18px;max-width:340px}
       <div class="ab">
         <a href="#home" class="logo"><svg viewBox="0 0 48 48"><use href="#mark"/></svg>ريشة<b>.</b></a>
         <p>استوديو تصميم يصنع هويات ومواقع وتجارب رقمية تُرى وتُتذكّر.</p>
-        <form class="sub" id="sub"><input id="subMail" type="email" placeholder="بريدك للنشرة" aria-label="بريدك للنشرة" dir="ltr"><button class="btn" style="padding:8px" aria-label="اشترك"><span class="ar"><svg><use href="#arr"/></svg></span></button></form>
+        <form class="sub" id="sub" novalidate><input id="subMail" type="email" required autocomplete="email" aria-describedby="subMsg" placeholder="بريدك للنشرة" aria-label="بريدك للنشرة" dir="ltr"><button class="btn" style="padding:8px" aria-label="اشترك"><span class="ar"><svg><use href="#arr"/></svg></span></button></form>
+        <p class="submsg" id="subMsg" role="status"></p>
       </div>
       <div><h4>روابط سريعة</h4><ul><li><a href="#home">الرئيسية</a></li><li><a href="#services">خدماتنا</a></li><li><a href="#work">أعمالنا</a></li><li><a href="#team">الفريق</a></li></ul></div>
       <div><h4>الخدمات</h4><ul><li><a href="#services">تصميم الواجهات</a></li><li><a href="#services">التصميم ثلاثي الأبعاد</a></li><li><a href="#services">تطوير المواقع</a></li><li><a href="#services">الموشن جرافيك</a></li></ul></div>
@@ -679,14 +695,22 @@ let sx=null;ts.addEventListener('pointerdown',e=>sx=e.clientX);addEventListener(
 addEventListener('resize',()=>place(0));
 if(!RM)setInterval(()=>{if(!hov&&!document.hidden)slide(innerWidth<768?1:2,2000)},4500);
 
-$('#cform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(!f.checkValidity()){$('#ok').textContent='يرجى تعبئة الاسم والبريد وتفاصيل المشروع.';$('#ok').style.color='#ff8a7a';return}$('#ok').style.color='';$('#ok').textContent='شكراً '+$('#cname').value+'، وصلنا طلبك. (نموذج تجريبي: لم يُرسل فعلياً)';f.reset()});
-$('#sub').addEventListener('submit',e=>{e.preventDefault();e.target.reset();e.target.querySelector('input').placeholder='تم الاشتراك ✓'});
+/* forms: one message per field. Neither form is connected to a service yet, so neither claims success */
+const fieldMsg={cname:['اكتب اسمك لنعرف من نخاطب.'],cemail:['اكتب بريدك الإلكتروني لنرد عليك.','البريد غير مكتمل. اكتبه بهذا الشكل: name@example.com'],cmsg:['اكتب وصفاً مختصراً لمشروعك.'],subMail:['اكتب بريدك الإلكتروني أولاً.','البريد غير مكتمل. اكتبه بهذا الشكل: name@example.com']};
+const check=el=>{const v=el.value.trim(),m=!v?fieldMsg[el.id][0]:el.validity.typeMismatch?fieldMsg[el.id][1]:'';m?el.setAttribute('aria-invalid','true'):el.removeAttribute('aria-invalid');document.getElementById(el.getAttribute('aria-describedby')).textContent=m;return !m};
+const cf=['#cname','#cemail','#cmsg'].map($);
+[...cf,$('#subMail')].forEach(el=>el.addEventListener('input',()=>{if(el.hasAttribute('aria-invalid'))check(el)}));
+$('#cform').addEventListener('submit',e=>{e.preventDefault();$('#ok').textContent='';const bad=cf.filter(el=>!check(el));if(bad.length){bad[0].focus();return}
+  $('#ok').textContent='لم يُرسل طلبك: نموذج الإرسال غير مفعّل بعد. راسلنا بالبريد أو اتصل بنا، وما كتبته باقٍ هنا لتنسخه.'});
+$('#sub').addEventListener('submit',e=>{e.preventDefault();const el=$('#subMail');if(!check(el)){el.focus();return}$('#subMsg').textContent='لم يُسجَّل بريدك: النشرة غير مفعّلة بعد.'});
 
 /* menu */
 const drawer=$('#drawer'),mb=$('#menuB');
-const setMenu=o=>{drawer.classList.toggle('open',o);document.body.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o)};
+const setMenu=o=>{drawer.classList.toggle('open',o);document.body.classList.toggle('mopen',o);mb.setAttribute('aria-expanded',o);$$('main,footer').forEach(x=>x.inert=o);if(lenis)o?lenis.stop():lenis.start()};
 mb.addEventListener('click',()=>setMenu(!drawer.classList.contains('open')));
 $$('#drawer a').forEach(a=>a.addEventListener('click',()=>setMenu(false)));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&drawer.classList.contains('open')){setMenu(false);mb.focus()}});
+matchMedia('(min-width:961px)').addEventListener('change',e=>{if(e.matches)setMenu(false)});
 
 /* cursor */
 const cur=$('#cur');let mx=-80,my=-80,cx=-80,cy=-80,mag=null;
